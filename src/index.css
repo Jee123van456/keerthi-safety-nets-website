@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0F4C81;
+  --color-primary-light: #1d6fae;
+  --color-primary-dark: #0a3256;
+  
+  --color-accent: #FF8C00;
+  --color-accent-light: #ffa333;
+  --color-accent-dark: #cc7000;
+  
+  --color-dark: #1E293B;
+  --color-light-bg: #ffffff;
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Poppins', sans-serif;
+  
+  --shadow-premium: 0 10px 30px -10px rgba(15, 76, 129, 0.05);
+  --shadow-premium-hover: 0 20px 40px -15px rgba(15, 76, 129, 0.08);
+  --shadow-accent-glow: 0 10px 20px -10px rgba(255, 140, 0, 0.2);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+  
+  body {
+    background-color: #ffffff;
+    color: var(--color-dark);
+    @apply antialiased overflow-x-hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    @apply font-semibold text-slate-900 tracking-tight;
+  }
+}
+
+@layer components {
+  .glass-nav {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-primary-light bg-clip-text text-transparent;
+  }
+
+  .text-gradient-accent {
+    @apply bg-gradient-to-r from-accent to-accent-light bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply bg-primary hover:bg-primary-light text-white font-medium px-6 py-3 rounded-full shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center gap-2;
+  }
+
+  .btn-accent {
+    @apply bg-accent hover:bg-accent-light text-white font-medium px-6 py-3 rounded-full shadow-accent-glow hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center gap-2;
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary text-primary hover:bg-primary hover:text-white font-medium px-6 py-3 rounded-full transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center gap-2;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full hover:bg-slate-400 transition-colors;
+}
+
+/* Custom Masonry Grid Utility */
+.masonry-columns {
+  column-count: 1;
+  column-gap: 1.5rem;
+}
+@media (min-width: 640px) {
+  .masonry-columns {
+    column-count: 2;
+  }
+}
+@media (min-width: 1024px) {
+  .masonry-columns {
+    column-count: 3;
+  }
+}
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+}
